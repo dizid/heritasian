@@ -2,6 +2,7 @@ import { neon } from '@neondatabase/serverless'
 import type { Handler, HandlerEvent, HandlerResponse } from '@netlify/functions'
 import { transformHotel } from '../../src/data/db'
 import { TIER_BOUNDS } from '../../src/lib/scoring'
+import { SITE_URL } from '../../src/seo/constants'
 
 // CORS headers for local dev and production
 const CORS_HEADERS = {
@@ -132,8 +133,9 @@ async function handleGetHotelBySlug(sql: ReturnType<typeof neon>, slug: string):
 }
 
 async function handleSitemap(sql: ReturnType<typeof neon>): Promise<HandlerResponse> {
-  // process.env.URL is the site's primary domain (heritagehotelindex.com) on Netlify
-  const baseUrl = process.env.URL || 'https://heritagehotelindex.com'
+  // Always the canonical host. Not process.env.URL: that is Netlify's primary domain
+  // setting, which can still be the old domain that 301s to SITE_URL.
+  const baseUrl = SITE_URL
   const today = new Date().toISOString().split('T')[0]
 
   // Get all hotel slugs

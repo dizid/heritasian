@@ -12,6 +12,7 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
         name: 'Heritasian',
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.svg`,

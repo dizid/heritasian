@@ -60,7 +60,7 @@ The function computes HHI in SQL via a CTE and transforms flat DB rows into the 
 
 - **GitHub:** https://github.com/dizid/heritasian
 - **Netlify site:** heritasian (ID: a0128d79-b04e-4eab-8a07-f382a2a06417)
-- **Live domain:** https://heritagehotelindex.com (Netlify primary domain). https://heritasian.netlify.app 301s there (netlify.toml); canonicals, sitemap, robots and JSON-LD use the primary domain (`src/seo/constants.ts`).
+- **Live domain:** https://heritage.dizid.com (canonical host since T-0688, Dec 2026; free dizid.com subdomain replacing the paid domain). The old paid domain heritagehotelindex.com (with and without www) and https://heritasian.netlify.app 301 there (netlify.toml, host rules above the SPA catch-all); canonicals, og tags, sitemap, robots, llms.txt and JSON-LD use `SITE_URL` in `src/seo/constants.ts`. heritagehotelindex.com stays registered until it lapses.
 - **Pages:** prerendered as `<route>.html` (e.g. `dist/hotel/<slug>.html`), so `/hotel/<slug>` answers 200; `/hotel/<slug>/` 301s to it.
 - **Deploy (Nov 2026, Netlify Free plan rule):** laptop deploy only. Push to main only with `[skip netlify]` in the newest commit message. Build locally (`npm run build`, needs `.env` with DATABASE_URL; check `[prerender] Generating 112 pages`), then `netlify deploy --prod --no-build --dir dist --functions netlify/functions --site a0128d79-b04e-4eab-8a07-f382a2a06417`. Do NOT use `netlify deploy --build`: its build can't reach the DB, prerenders only the 4 static pages and ships every hotel page as the empty app shell (happened once on Nov 12, fixed minutes later).
 - **Neon project:** heritasian (ID: solitary-glitter-26300820)
