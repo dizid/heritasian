@@ -1,4 +1,15 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heritagehotelindex.com/sitemap.xml
+# AI search and assistant crawlers are welcome
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Google-CloudVertexBot
+User-agent: PerplexityBot
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://heritage.dizid.com/sitemap.xml

@@ -8,12 +8,12 @@
  * capture: Fetches all API responses and writes tests/fixtures/api-parity-golden.json
  * verify:  Fetches the same endpoints and compares to the golden file
  *
- * baseUrl defaults to https://heritasian.netlify.app
+ * baseUrl defaults to https://heritage.dizid.com
  *
  * Exit codes: 0 = pass, 1 = parity violations, 2 = script error
  */
 
-const BASE_URL_DEFAULT = 'https://heritasian.netlify.app'
+const BASE_URL_DEFAULT = 'https://heritage.dizid.com'
 
 interface GoldenEntry {
   url: string

@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test'
 // PLAYWRIGHT_BASE_URL lets us run tests against a local preview server
 // (e.g. http://localhost:4173) before pushing changes that affect the live site.
 // Default remains the live production URL for CI / scheduled checks.
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'https://heritasian.netlify.app'
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'https://heritage.dizid.com'
 
 export default defineConfig({
   testDir: './e2e',

@@ -39,11 +39,44 @@
 
 # Redirects (order matters — specific routes before catch-all)
 
-# One public host: the Netlify subdomain 301s to the primary domain, so search
-# engines see one copy of each page (canonicals point there too).
+# One public host: https://heritage.dizid.com. The old paid domain (with and
+# without www) and the Netlify subdomain 301 there, so search engines see one
+# copy of each page (canonicals point there too). heritage.dizid.com itself is
+# never matched here, so there is no redirect loop. Keep these above the SPA
+# catch-all.
+[[redirects]]
+  from = "https://heritagehotelindex.com/*"
+  to = "https://heritage.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://heritagehotelindex.com/*"
+  to = "https://heritage.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.heritagehotelindex.com/*"
+  to = "https://heritage.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.heritagehotelindex.com/*"
+  to = "https://heritage.dizid.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://heritasian.netlify.app/*"
-  to = "https://heritagehotelindex.com/:splat"
+  to = "https://heritage.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://heritasian.netlify.app/*"
+  to = "https://heritage.dizid.com/:splat"
   status = 301
   force = true
 

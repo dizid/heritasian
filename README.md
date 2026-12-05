@@ -4,7 +4,7 @@
 
 Heritasian.com is a heritage hotel directory and ranking platform that scores and ranks hotels housed in historically significant buildings across nine Southeast Asian countries using the proprietary **Heritasian Heritage Index (HHI)**.
 
-**Live:** [heritasian.netlify.app](https://heritasian.netlify.app)
+**Live:** [heritage.dizid.com](https://heritage.dizid.com)
 
 ---
 

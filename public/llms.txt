@@ -1,0 +1,18 @@
+# Heritasian
+
+> Heritasian is an independent index of heritage hotels in Southeast Asia: hotels housed in historically significant buildings across nine countries. Every hotel gets a Heritasian Heritage Index (HHI) score out of 100, built from nine dimensions in three pillars: Heritage & Authenticity (40%), Guest Experience (35%) and Operational Excellence (25%). No sponsorships, no advertising.
+
+Canonical site: https://heritage.dizid.com/
+
+## Main pages
+
+- [Home](https://heritage.dizid.com/): what the index is, featured hotels, browse by destination
+- [Rankings](https://heritage.dizid.com/rankings): all rated hotels ranked by HHI score, with filters by country, tier and price
+- [All hotels](https://heritage.dizid.com/hotels): the full hotel directory
+- [Methodology](https://heritage.dizid.com/methodology): how the HHI score and its tiers (Landmark, Distinguished, Notable, Emerging) are calculated
+- Hotel pages: https://heritage.dizid.com/hotel/<slug>, with the score breakdown, history timeline and the evidence behind each score
+- [Sitemap](https://heritage.dizid.com/sitemap.xml): every hotel page
+
+## About
+
+Made by Dizid Web Development: https://dizid.com/

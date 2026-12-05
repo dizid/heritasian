@@ -149,6 +149,19 @@ const countryCount = computed(() => new Set(hotels.value.map(h => h.country)).si
     </div>
   </section>
 
+  <!-- What is this: a plain answer people and AI search engines can quote -->
+  <section class="max-w-3xl mx-auto px-4 pt-4 pb-8 text-center">
+    <p class="text-heritage-text-secondary text-sm md:text-base leading-relaxed">
+      Heritasian is an independent index of heritage hotels in Southeast Asia: hotels housed in
+      historically significant buildings across nine countries. Each hotel gets a Heritasian
+      Heritage Index (HHI) score out of 100, built from nine dimensions in three pillars:
+      heritage and authenticity, guest experience and operational excellence. It is for
+      travellers who want to stay somewhere with real history, and every score and the full
+      <RouterLink to="/methodology" class="text-heritage-gold hover:underline">method</RouterLink>
+      are published on heritage.dizid.com.
+    </p>
+  </section>
+
   <SectionDivider />
 
   <!-- Featured Hotel Spotlight -->
