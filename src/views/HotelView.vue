@@ -9,6 +9,7 @@ import HotelTimeline from '@/components/hotel/HotelTimeline.vue'
 import WhyThisScore from '@/components/hotel/WhyThisScore.vue'
 import { useHead } from '@unhead/vue'
 import { useSeo } from '@/composables/useSeo'
+import { getHotelSeo, HOTEL_OVERRIDES } from '@/seo/hotelSeo'
 
 const route = useRoute()
 const slug = computed(() => route.params.slug as string)
@@ -38,16 +39,17 @@ const country = computed(() =>
   hotel.value ? COUNTRIES.find(c => c.code === hotel.value!.country) : null
 )
 
+const glance = computed(() => HOTEL_OVERRIDES[slug.value])
+
 // Dynamic SEO meta tags
 useSeo(() => {
   if (!hotel.value) {
     return { title: 'Hotel Details', path: `/hotel/${slug.value}` }
   }
   const h = hotel.value
-  const countryName = country.value?.name ?? ''
   return {
-    title: `${h.name} — ${h.city}, ${countryName}`,
-    description: `${h.name} in ${h.city}, ${countryName}. Heritage Hotel Index score: ${h.hhi}/100 (${h.tier}). Built ${h.yearBuilt}. ${h.description.slice(0, 120)}...`,
+    ...getHotelSeo(h),
+    breadcrumbName: h.name,
     path: `/hotel/${h.slug}`,
     ogImage: h.imageUrl,
   }
@@ -166,6 +168,12 @@ useHead(() => {
           <TierBadge :tier="hotel.tier" size="md" />
         </div>
       </div>
+
+      <!-- At a glance (hotels with hand-written summaries) -->
+      <section v-if="glance" class="glass rounded-2xl p-6 md:p-8 border-heritage-border mb-10">
+        <h2 class="font-heading text-2xl font-bold text-heritage-text mb-3">{{ glance.glanceHeading }}</h2>
+        <p class="text-heritage-text-secondary leading-relaxed text-sm md:text-base">{{ glance.glance }}</p>
+      </section>
 
       <!-- Why This Score -->
       <WhyThisScore :hotel="hotel" />
