@@ -7,6 +7,8 @@ interface SeoOptions {
   path: string
   ogImage?: string
   ogType?: 'website' | 'article'
+  /** Short page name for the breadcrumb, when the title is long search copy. */
+  breadcrumbName?: string
 }
 
 function buildBreadcrumbs(path: string, title: string) {
@@ -61,7 +63,7 @@ export function useSeo(options: SeoOptions | (() => SeoOptions)) {
           innerHTML: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
-            itemListElement: buildBreadcrumbs(opts.path, opts.title),
+            itemListElement: buildBreadcrumbs(opts.path, opts.breadcrumbName ?? opts.title),
           }),
         },
       ],
