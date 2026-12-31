@@ -13,6 +13,13 @@ test.describe('Error states', () => {
     await expect(page).toHaveURL(/\/rankings/)
   })
 
+  test('unknown URL returns the 404 page, not a blank app', async ({ page }) => {
+    // Needs Netlify redirect rules: run against a deploy, not `vite preview`
+    const response = await page.goto('/this-page-does-not-exist')
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible()
+  })
+
   test('API failure on home page shows graceful degradation', async ({ page }) => {
     await page.route('**/api/hotels', route => route.fulfill({
       status: 500,

@@ -70,7 +70,7 @@ useHead(() => {
           '@context': 'https://schema.org',
           '@type': 'LodgingBusiness',
           name: h.name,
-          url: h.websiteUrl,
+          url: h.websiteUrl || undefined,
           image: h.imageUrl,
           description: h.description,
           address: {
@@ -221,7 +221,7 @@ useHead(() => {
       </div>
 
       <!-- CTA -->
-      <div class="text-center py-10">
+      <div class="text-center py-10" v-if="hotel.websiteUrl">
         <a
           :href="hotel.websiteUrl"
           target="_blank"
