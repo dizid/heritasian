@@ -70,40 +70,26 @@ function firstSentence(text: string): string {
   return text.match(/^.*?(?<!\b(?:Dr|St|Mr|Mrs|Sir|Jr|No|Mt|[A-Z]))[.!?](?=\s+[A-Z"'“]|$)/)?.[0] ?? text
 }
 
-/** Cut at a word boundary (never mid-word) and drop dangling joining words. */
-function trimToWords(text: string, max: number): string {
-  if (text.length <= max) return text.replace(/[.!?]$/, '')
-  return text
-    .slice(0, max + 1)
-    .replace(/\s+\S*$/, '')
-    .replace(/(\s+(?:a|an|the|and|or|of|in|on|at|to|for|with|by|from|as|its|their|where|which|that|is|was|—|–|-))+$/i, '')
-    .replace(/[\s,;:(—–-]+$/, '')
-}
-
 function hotelDescription(h: HotelSeoInput): string {
-  const lead = `Built ${h.yearBuilt} in ${h.city}.`
+  const place = h.name.includes(h.city) ? '' : ` in ${h.city}`
+  const lead = `${h.name}, built ${h.yearBuilt}${place}.`
+  // Shortest first. The longer ones fill the space when no hotel sentence fits.
   const endings = [
     `Heritage Hotel Index score: ${h.hhi}/100.`,
     `Heritage score: ${h.hhi}/100.`,
     `See its history and Heritage Hotel Index score of ${h.hhi}/100.`,
+    `See its history, architecture and Heritage Hotel Index score of ${h.hhi}/100.`,
+    `Read about its history and architecture, and see its Heritage Hotel Index score of ${h.hhi}/100.`,
   ]
-  // Whole sentences first: the opening sentence, then the tagline, then neither.
+  // Whole sentences only, never cut: the opening sentence, then the tagline, then neither.
   const bodies = [firstSentence(h.description), h.tagline ?? '']
     .filter(Boolean)
     .map(body => (/[.!?]["'”’]?$/.test(body) ? body : `${body}.`))
   bodies.push('')
 
-  for (const body of bodies) {
-    for (const ending of endings) {
-      const text = [lead, body, ending].filter(Boolean).join(' ')
-      if (text.length >= DESCRIPTION_MIN && text.length <= DESCRIPTION_MAX) return text
-    }
-  }
-
-  // Nothing fits whole: shorten the opening sentence at a word boundary.
-  const ending = endings[1]
-  const room = DESCRIPTION_MAX - lead.length - ending.length - 4
-  return `${lead} ${trimToWords(firstSentence(h.description), room)}… ${ending}`
+  const texts = bodies.flatMap(body => endings.map(ending => [lead, body, ending].filter(Boolean).join(' ')))
+  return texts.find(text => text.length >= DESCRIPTION_MIN && text.length <= DESCRIPTION_MAX)
+    ?? `${lead} ${endings[0]}`
 }
 
 export function getHotelSeo(h: HotelSeoInput): { title: string; description: string } {
