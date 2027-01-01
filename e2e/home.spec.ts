@@ -31,9 +31,9 @@ test.describe('Home page', () => {
 
   test('3 pillar cards are visible', async ({ page }) => {
     const rateSection = page.locator('section').filter({ hasText: 'Heritage Hotel Index' })
-    await expect(rateSection.getByText('Heritage & Authenticity')).toBeVisible()
-    await expect(rateSection.getByText('Guest Experience')).toBeVisible()
-    await expect(rateSection.getByText('Operational Excellence')).toBeVisible()
+    await expect(rateSection.getByRole('heading', { name: 'Heritage & Authenticity' })).toBeVisible()
+    await expect(rateSection.getByRole('heading', { name: 'Guest Experience' })).toBeVisible()
+    await expect(rateSection.getByRole('heading', { name: 'Operational Excellence' })).toBeVisible()
   })
 
   test('9 country tiles are rendered', async ({ page }) => {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { displayImage } from '@/lib/images'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { Hotel } from '@/types'
@@ -58,7 +59,9 @@ const tierConfig = computed(() => TIER_CONFIG[props.hotel.tier])
 
           <img
             v-if="hotel.imageUrl"
-            :src="hotel.imageUrl"
+            :src="displayImage(hotel.imageUrl)"
+            width="1200"
+            height="630"
             :alt="hotel.name"
             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"

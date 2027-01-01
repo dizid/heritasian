@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import type { CountryCode, Tier, PriceRange } from '@/types'
 import { useHotels } from '@/composables/useHotels'
+import { whenIdle } from '@/lib/pageState'
 import { useSeo } from '@/composables/useSeo'
 import { SITE_URL } from '@/seo/constants'
 import RankingsFilter from '@/components/rankings/RankingsFilter.vue'
@@ -44,7 +45,9 @@ watch(filters, (f) => {
 
 onServerPrefetch(() => fetchHotels())
 onMounted(() => {
-  fetchHotels()
+  // Prerendered data is already shown: refresh it later; otherwise fetch now
+  if (hotels.value.length > 0) whenIdle(fetchHotels)
+  else fetchHotels()
 })
 
 // Client-side filtering and sorting of the full hotel list

@@ -50,7 +50,7 @@ const year = new Date().getFullYear()
       <!-- Copyright -->
       <div class="mt-8 pt-6 border-t border-heritage-border text-center">
         <p class="text-heritage-text-secondary text-xs">
-          &copy; {{ year }} Heritasian. Independently rated and curated.
+          &copy; <span data-allow-mismatch="text">{{ year }}</span> Heritasian. Independently rated and curated.
         </p>
       </div>
     </div>
