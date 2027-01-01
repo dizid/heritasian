@@ -38,7 +38,7 @@ test.describe('Mobile viewport', () => {
     await hamburger.click()
 
     // Find the mobile nav links
-    const mobileNav = page.locator('header nav').last()
+    const mobileNav = page.locator('#mobile-nav')
     await mobileNav.getByRole('link', { name: 'Methodology' }).click()
     await expect(page).toHaveURL(/\/methodology/)
   })
