@@ -91,9 +91,10 @@
   status = 200
 
 # SPA fallback for hotel pages only (a hotel added to the database after the last
-# deploy has no prerendered file yet). Every other route is prerendered, so unknown
-# URLs match nothing and Netlify serves 404.html with status 404.
+# deploy has no prerendered file yet), served as the empty shell spa.html, not the
+# prerendered homepage with its canonical tag. Every other route is prerendered, so
+# unknown URLs match nothing and Netlify serves 404.html with status 404.
 [[redirects]]
   from = "/hotel/*"
-  to = "/index.html"
+  to = "/spa.html"
   status = 200
