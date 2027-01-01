@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { displayImage } from '@/lib/images'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { Hotel } from '@/types'
@@ -52,7 +53,9 @@ const excerpt = computed(() => {
       <div class="relative md:w-[60%] h-56 md:h-80 overflow-hidden">
         <img
           v-if="hotel.imageUrl"
-          :src="hotel.imageUrl"
+          :src="displayImage(hotel.imageUrl)"
+          width="1200"
+          height="630"
           :alt="hotel.name"
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           loading="lazy"

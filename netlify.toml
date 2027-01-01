@@ -31,6 +31,22 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Images in public/ have no hash in their name: cache for a week
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/og-image.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 # Short cache for API responses
 [[headers]]
   for = "/api/*"

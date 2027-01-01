@@ -81,18 +81,19 @@ async function prerender() {
 
   for (const route of routes) {
     try {
-      const { html: appHtml, head } = await render(route)
+      const { html: appHtml, head, state } = await render(route)
 
       // Inject SSR content into the template
       let page = template
-        .replace('<!--ssr-outlet-->', appHtml)
+        .replace('<!--ssr-outlet-->', () => appHtml)
+        .replace('</body>', () => `<script type="application/json" id="page-state">${state}</script>\n</body>`)
 
       // Inject head tags before </head>, stripping duplicates already in template
       if (head.headTags) {
         const filtered = head.headTags
           .replace(/<meta charset="[^"]*">\n?/gi, '')
           .replace(/<meta name="viewport"[^>]*>\n?/gi, '')
-        page = page.replace('</head>', `${filtered}\n</head>`)
+        page = page.replace('</head>', () => `${filtered}\n</head>`)
       }
 
       // Inject html attributes (replace entire tag to avoid duplicate lang="en")
@@ -107,7 +108,7 @@ async function prerender() {
 
       // Inject body tags before </body>
       if (head.bodyTags) {
-        page = page.replace('</body>', `${head.bodyTags}\n</body>`)
+        page = page.replace('</body>', () => `${head.bodyTags}\n</body>`)
       }
 
       // Inject body tags right after <body>

@@ -1,5 +1,6 @@
 import { ref, reactive } from 'vue'
 import type { Hotel, CountryCode, Tier, PriceRange } from '../types/index'
+import { usePageState } from '../lib/pageState'
 
 export interface HotelFilters {
   country: CountryCode[]
@@ -31,7 +32,9 @@ function buildQueryString(filters: HotelFilters): string {
 }
 
 export function useHotels() {
-  const hotels = ref<Hotel[]>([])
+  const pageState = usePageState()
+  // Seeded from the prerendered page (empty on in-app navigation to a new page)
+  const hotels = ref<Hotel[]>(import.meta.env.SSR ? [] : (pageState?.hotels ?? []))
   const loading = ref(false)
   const error = ref<string | null>(null)
 
@@ -44,7 +47,9 @@ export function useHotels() {
   })
 
   async function fetchHotels(): Promise<void> {
-    loading.value = true
+    // Keep showing seeded content while refreshing it
+    const hasContent = hotels.value.length > 0
+    loading.value = !hasContent
     error.value = null
 
     try {
@@ -56,6 +61,7 @@ export function useHotels() {
         }
         const { fetchAllHotels } = await import('@/data/db')
         hotels.value = await fetchAllHotels(process.env.DATABASE_URL)
+        if (pageState) pageState.hotels = hotels.value
         return
       }
 
@@ -69,6 +75,8 @@ export function useHotels() {
 
       hotels.value = await response.json()
     } catch (e) {
+      // A failed refresh must not wipe content that is already on screen
+      if (hasContent) return
       error.value = e instanceof Error ? e.message : 'Failed to fetch hotels'
       hotels.value = []
     } finally {
@@ -82,7 +90,9 @@ export function useHotels() {
       if (import.meta.env.SSR) {
         if (!process.env.DATABASE_URL) return null
         const { fetchHotelBySlug } = await import('@/data/db')
-        return fetchHotelBySlug(process.env.DATABASE_URL, slug)
+        const found = await fetchHotelBySlug(process.env.DATABASE_URL, slug)
+        if (pageState) pageState.hotel = found
+        return found
       }
 
       const response = await fetch(`${API_BASE}/hotels/${encodeURIComponent(slug)}`)

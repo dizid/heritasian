@@ -8,6 +8,7 @@ import TrustStrip from '@/components/home/TrustStrip.vue'
 import AboutSection from '@/components/home/AboutSection.vue'
 import SectionDivider from '@/components/shared/SectionDivider.vue'
 import { useHotels } from '@/composables/useHotels'
+import { whenIdle } from '@/lib/pageState'
 import { useSeo } from '@/composables/useSeo'
 
 useSeo({
@@ -20,7 +21,9 @@ const { hotels, loading, error, fetchHotels } = useHotels()
 
 onServerPrefetch(() => fetchHotels())
 onMounted(() => {
-  fetchHotels()
+  // Prerendered data is already shown: refresh it later; otherwise fetch now
+  if (hotels.value.length > 0) whenIdle(fetchHotels)
+  else fetchHotels()
 })
 
 const featuredHotel = computed(() => hotels.value[0] ?? null)

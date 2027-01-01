@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { COUNTRIES, TIER_CONFIG } from '@/types'
 import type { Hotel } from '@/types'
 import { useHotels } from '@/composables/useHotels'
+import { whenIdle } from '@/lib/pageState'
 import { useSeo } from '@/composables/useSeo'
 
 useSeo({
@@ -15,7 +16,11 @@ useSeo({
 const { hotels, loading, fetchHotels } = useHotels()
 
 onServerPrefetch(() => fetchHotels())
-onMounted(() => { fetchHotels() })
+onMounted(() => {
+  // Prerendered data is already shown: refresh it later; otherwise fetch now
+  if (hotels.value.length > 0) whenIdle(fetchHotels)
+  else fetchHotels()
+})
 
 // Sort state
 type SortKey = 'hhi' | 'ha' | 'ge' | 'oe' | 'hs' | 'ai' | 'ci' | 'ae' | 'rs' | 'sq' | 'cc' | 'mc' | 'vp' | 'name' | 'year'

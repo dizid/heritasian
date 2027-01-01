@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { displayImage } from '@/lib/images'
 import { ref, computed, onMounted, onServerPrefetch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { COUNTRIES } from '@/types'
 import { useHotels } from '@/composables/useHotels'
+import { usePageState, whenIdle } from '@/lib/pageState'
 import TierBadge from '@/components/shared/TierBadge.vue'
 import HotelScoreBadge from '@/components/hotel/HotelScoreBadge.vue'
 import HotelTimeline from '@/components/hotel/HotelTimeline.vue'
@@ -14,10 +16,14 @@ import { getHotelSeo, HOTEL_OVERRIDES } from '@/seo/hotelSeo'
 const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
-const { getHotelBySlug } = useHotels()
+const { getHotelBySlug, error } = useHotels()
 
-const hotel = ref<Awaited<ReturnType<typeof getHotelBySlug>>>(null)
-const loading = ref(true)
+// Prerendered data, only if it is for the hotel in the URL
+const seed = usePageState()?.hotel
+const seeded = !import.meta.env.SSR && seed?.slug === slug.value ? seed : null
+
+const hotel = ref<Awaited<ReturnType<typeof getHotelBySlug>>>(seeded)
+const loading = ref(!seeded)
 const notFound = ref(false)
 
 onServerPrefetch(async () => {
@@ -26,13 +32,21 @@ onServerPrefetch(async () => {
   loading.value = false
 })
 
-onMounted(async () => {
+async function refreshHotel(): Promise<void> {
   try {
-    hotel.value = await getHotelBySlug(slug.value)
-    if (!hotel.value) notFound.value = true
+    const fresh = await getHotelBySlug(slug.value)
+    // A failed refresh keeps the content on screen; a real 404 does not
+    if (!fresh && error.value && hotel.value) return
+    hotel.value = fresh
+    if (!fresh) notFound.value = true
   } finally {
     loading.value = false
   }
+}
+
+onMounted(() => {
+  if (hotel.value) whenIdle(refreshHotel)
+  else refreshHotel()
 })
 
 const country = computed(() =>
@@ -120,7 +134,10 @@ useHead(() => {
     <div class="relative h-[55vh] min-h-[380px] overflow-hidden">
       <img
         v-if="hotel.imageUrl"
-        :src="hotel.imageUrl"
+        :src="displayImage(hotel.imageUrl)"
+        width="1200"
+        height="630"
+        fetchpriority="high"
         :alt="hotel.name"
         class="w-full h-full object-cover"
         @error="(e: Event) => (e.target as HTMLImageElement).style.display = 'none'"
