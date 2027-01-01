@@ -329,7 +329,7 @@ const countryCount = computed(() => new Set(hotels.value.map(h => h.country)).si
 
     <div class="text-center mt-8">
       <a
-        href="mailto:hello@heritasian.com?subject=Hotel%20Suggestion"
+        href="mailto:hello@dizid.com?subject=Hotel%20Suggestion"
         class="text-heritage-text-secondary hover:text-heritage-gold text-xs transition-colors duration-200"
       >
         Know a heritage hotel we should evaluate? Let us know →
