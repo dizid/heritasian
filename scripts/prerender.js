@@ -30,6 +30,15 @@ if (fs.existsSync(envPath)) {
 }
 
 async function prerender() {
+  // Neutral app shell for the /hotel/* fallback (netlify.toml): no homepage
+  // content or homepage canonical, the client app sets the right tags. Written
+  // from the untouched template, before index.html is overwritten below.
+  const indexPath = path.resolve(distDir, 'index.html')
+  if (fs.existsSync(indexPath)) {
+    const shell = fs.readFileSync(indexPath, 'utf-8').replace('<!--ssr-outlet-->', '')
+    fs.writeFileSync(path.resolve(distDir, 'spa.html'), shell)
+  }
+
   const connectionString = process.env.DATABASE_URL
   if (!connectionString) {
     console.error('[prerender] DATABASE_URL not set — skipping prerender')
